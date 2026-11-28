@@ -77,7 +77,7 @@ Build a small AgentOps logger (not a database product):
 3. Serialize the collected records into a compact TOON string.
 4. Print the trace after both functions finish.
 
-**Rubric (10 points):** 3 for non-blocking concurrency, 4 for the schema and 3 for the TOON output.
+The sandbox checks concurrency, schema and TOON, and reports a pass count for those three checks.
 
 ## App modes
 

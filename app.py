@@ -442,7 +442,7 @@ if app_mode == "Talk recap":
         3. Serialize the collected records into a compact TOON string.
         4. Print the trace after both functions finish.
 
-        **Rubric (10 points):** 3 for non-blocking concurrency, 4 for the schema and 3 for the TOON output.
+        The sandbox checks non-blocking concurrency, the schema and the TOON output.
         """)
         st.success(
             "Repo and README paste block were shared at the start of the talk: "
@@ -468,14 +468,14 @@ elif app_mode == "Interactive In-Class Lab Sandbox":
     st.title("IST 688 Lab: AgentOps logger beside concurrent functions")
     st.write(
         "Run two concurrent functions, validate telemetry with Pydantic, "
-        "inspect TOON serialization and check the rubric."
+        "inspect TOON serialization and the sandbox check."
     )
 
     tabs = st.tabs([
         "1. Run concurrent functions",
         "2. Schema check",
         "3. TOON output",
-        "4. Lab grading rubric",
+        "4. Sandbox check",
     ])
 
     with tabs[0]:
@@ -686,10 +686,10 @@ elif app_mode == "Interactive In-Class Lab Sandbox":
             st.text_area("TOON view:", value=toon_str, height=260)
 
     with tabs[3]:
-        st.subheader("Step 4: Lab rubric (10 points)")
-        st.write("Rubric: 3 concurrency, 4 schema, 3 TOON.")
+        st.subheader("Step 4: Sandbox check")
+        st.write("The three checks are concurrency, schema and TOON.")
 
-        score = 0
+        passed = 0
         has_concurrent = len(st.session_state.telemetry_logs) >= 2
         has_metrics = all(
             k in (st.session_state.telemetry_logs[0] if st.session_state.telemetry_logs else {})
@@ -700,36 +700,36 @@ elif app_mode == "Interactive In-Class Lab Sandbox":
         st.markdown("---")
         if has_concurrent:
             st.markdown(
-                "✅ **Criteria 1 (3/3 Pts):** Two concurrent function spans were recorded."
+                "✅ **Concurrency:** Two concurrent function spans were recorded."
             )
-            score += 3
+            passed += 1
         else:
             st.markdown(
-                "❌ **Criteria 1 (0/3 Pts):** Concurrent function spans have not been recorded."
+                "❌ **Concurrency:** Concurrent function spans have not been recorded."
             )
 
         if has_metrics:
             st.markdown(
-                "✅ **Criteria 2 (4/4 Pts):** Pydantic fields caller, target, latency_ms, "
+                "✅ **Schema:** Pydantic fields caller, target, latency_ms, "
                 "input_tokens and output_tokens are present."
             )
-            score += 4
+            passed += 1
         else:
             st.markdown(
-                "❌ **Criteria 2 (0/4 Pts):** Required telemetry fields are missing."
+                "❌ **Schema:** Required telemetry fields are missing."
             )
 
         if has_toon:
             st.markdown(
-                "✅ **Criteria 3 (3/3 Pts):** Spans are available for TOON serialization."
+                "✅ **TOON:** Spans are available for TOON serialization."
             )
-            score += 3
+            passed += 1
         else:
-            st.markdown("❌ **Criteria 3 (0/3 Pts):** TOON serialization unverified.")
+            st.markdown("❌ **TOON:** Serialization unverified.")
 
         st.markdown("---")
-        st.metric(label="Student lab score", value=f"{score} / 10 Points")
-        if score == 10:
+        st.metric(label="Sandbox check", value=f"{passed} of 3 checks passed")
+        if passed == 3:
             st.balloons()
             st.success("All criteria met for this sandbox check.")
 
